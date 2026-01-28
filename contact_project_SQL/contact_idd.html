@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <title>Page de connexion</title>
+    <style>
+        body {
+			background-image: url('image8.jpg'); /* Ajout de l'image de fond */
+            background-size: cover; /* Redimensionne l'image pour couvrir toute la surface */
+            background-repeat: no-repeat; /* Empêche la répétition de l'image */
+        }
+
+        @-webkit-keyframes colorchange {
+            0% {
+                background: #8ebf42;
+            }
+            25% {
+                background: #e6ebef;
+            }
+            50% {
+                background: #1c87c9;
+            }
+            75% {
+                background: #095484;
+            }
+            100% {
+                background: #d0e2bc;
+            }
+        }
+
+        @keyframes colorchange {
+            0% {
+                background: #8ebf42;
+            }
+            25% {
+                background: #e6ebef;
+            }
+            50% {
+                background: #1c87c9;
+            }
+            75% {
+                background: #095484;
+            }
+            100% {
+                background: #d0e2bc;
+            }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+
+        .py-5 {
+            padding-top: 3rem !important;
+            padding-bottom: 3rem !important;
+        }
+
+        .text-center {
+            text-align: center !important;
+        }
+
+        .lead {
+            font-size: 1.25rem;
+            font-weight: 300;
+            margin-bottom: 30px;
+        }
+
+        .mb-3 {
+            margin-bottom: 20px;
+
+        }
+
+        .form-control {
+            display: block;
+            width: 100%;
+            padding: .375rem .75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            color: #495057;
+            background-color: #fff;
+            background-clip: padding-box;
+            border: 1px solid #ced4da;
+            border-radius: .25rem;
+            transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+
+        .invalid-feedback {
+            color: #dc3545;
+            margin-top: .25rem;
+            font-size: 80%;
+        }
+
+        .btn-primary {
+            color: #fff;
+            background-color: #007bff;
+            border-color: #007bff;
+            display: inline-block;
+            font-weight: 400;
+            text-align: center;
+            vertical-align: middle;
+            user-select: none;
+            border: 1px solid transparent;
+            padding: .375rem .75rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            border-radius: .25rem;
+            transition: color .15s ease-in-out, background-color .15s ease-in-out, border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+        }
+
+        .btn-primary:hover {
+            color: #fff;
+            background-color: #0056b3;
+            border-color: #0056b3;
+        }
+
+        .btn-primary:focus {
+            color: #fff;
+            background-color: #0056b3;
+            border-color: #0056b3;
+            box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5);
+			
+        }
+			
+		 button1 {
+            background-color: #4CAF50; /* Couleur de fond */
+            border: none;
+            color: white; /* Couleur du texte */
+            padding: 15px 32px; /* Espacement autour du texte */
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 4px 2px;
+            cursor: pointer;
+            border-radius: 8px; /* Coins arrondis */
+            transition-duration: 0.4s; /* Animation de transition au survol */
+        }
+        button1:hover {
+            background-color: #45a049; /* Couleur de fond au survol */
+			}
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="py-5 text-center">
+            <img src="image11.jpg" alt="Description de l'image" width="380" height="240">
+            <h2>Page de connexion</h2>
+            <p class="lead">Identification utilisateur</p>
+        </div>
+        <form name="frmContact" class="needs-validation" method="post" action="contact.php">
+            <div class="mb-3">
+                <label for="Name" class="form-label">Votre nom</label>
+                <input type="text" class="form-control" name="txtName" id="txtName" placeholder="Name" value="" required>
+                <div class="invalid-feedback">
+                    Un nom valide est nécessaire.
+             
+            <div class="mb-3">
+                <label for="password" class="form-label">Votre mot de passe</label>
+                <input type="password" class="form-control" name="txtpassword" id="txtpassword" placeholder="Password" value="" required>
+            </div>
+            
+            <div class="mb-3">
+                <button type="submit" name="Submit" id="Submit" class="btn btn-primary btn-lg btn-block">Se connecter</button>
+            </div>
+        </form>
+        <p class="text-center"><a href="affichage.html"><button1>Accueil</button1></a></p> 
+		
+    </div>
+
+</body>
+</html>

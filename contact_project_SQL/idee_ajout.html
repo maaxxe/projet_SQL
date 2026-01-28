@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrousel de Produits</title>
+    <style>
+        /* Styles CSS pour le carrousel */
+        .carousel {
+            width: 80%; /* Largeur du carrousel */
+            margin: 0 auto; /* Centrage horizontal */
+            overflow: hidden;
+            position: relative;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-image {
+            width: 500px; /* Largeur des images */
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            margin: 0 20px; /* Espacement entre les images */
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .carousel-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mettre en avant l'image centrale */
+        .carousel-images .center-image {
+            transform: scale(1.1); /* Zoom */
+            opacity: 1 !important; /* Mettre en avant */
+        }
+    </style>
+</head>
+<body>
+    <!-- Carrousel d'images -->
+    <div class="carousel">
+        <div class="carousel-images">
+            <!-- Insérez vos images ici -->
+			<img class="carousel-image" src="imager.jpg" alt="Chaussure 1">
+            <img class="carousel-image" src="imager1.jpg" alt="Chaussure 2">
+            <img class="carousel-image" src="imager2.jpg" alt="Chaussure 3">
+            <img class="carousel-image" src="imager3.jpg" alt="Chaussure 4">
+			<img class="carousel-image" src="imager4.jpg" alt="Chaussure 5">
+            <!-- Ajoutez plus d'images au besoin -->
+        </div>
+    </div>
+
+    <script>
+        const carouselImages = document.querySelector('.carousel-images');
+        const images = Array.from(carouselImages.children);
+        let currentIndex = 0;
+
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % images.length;
+            images.forEach((image, index) => {
+                if (index === currentIndex) {
+                    image.classList.add('center-image');
+                } else {
+                    image.classList.remove('center-image');
+                }
+            });
+            const offset = -currentIndex * images[0].offsetWidth;
+            carouselImages.style.transform = `translateX(${offset}px)`;
+        }, 3000);
+    </script>
+</body>
+</html>

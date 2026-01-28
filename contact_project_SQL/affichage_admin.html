@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choix</title>
+    <style>
+        /* Styles du premier fichier */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+		
+		.grand_titre {
+            font-size: 9rem; /* Choisissez la taille de la police que vous souhaitez */
+            /* Vous pouvez également ajouter d'autres styles ici selon vos préférences */
+        }
+		.grand_titre:hover {
+            color: #116A2A;
+            -webkit-text-stroke: 0;
+        }
+		
+        header {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            background-color: #f5f5f5;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 3fr 1fr;
+        }
+
+        .section_1, .section_2, .section_4 {
+            position: relative;
+            background-size: cover;
+            background-repeat: no-repeat;
+            max-height: 500px;
+        }
+
+        .section_1 {
+            background-image: url(img2.jpg);
+        }
+
+        .section_2 {
+            background-image: url(img3.jpg);
+        }
+
+        .section_4 {
+            background-image: url(img1.jpg);
+        }
+
+        .section_3 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .section_3_partion_1 {
+            position: relative;
+            padding: 20px;
+        }
+
+        .partition_1_head {
+            position: relative;
+            height: auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            font-size: 1.2rem;
+            font-weight: bolder;
+            text-decoration: none;
+            font-family: sans-serif;
+            color: #333;
+            transition: all .3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #8b4513;
+        }
+
+        .welcome_message {
+            font-size: 4rem;
+            color: #556b2f;
+            font-family: sans-serif;
+            margin-top: 20px;
+            margin-bottom: 20px;
+        }
+		.welcome_message:hover {
+            color: #20482B;
+            -webkit-text-stroke: 0;
+        }
+		
+        .engagement_paragraph {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .carts_container {
+            height: 80%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .cart {
+            border: 1px solid #8b4513;
+            display: grid;
+            grid-template-rows: 3fr 1fr;
+            padding: 5px;
+            background-color: #fff;
+            border-radius: 10px;
+            transition: all .5s ease;
+        }
+
+        .cart_image {
+            border-radius: 10px;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .cart_image_1 {
+            background-image: url(img2.jpg);
+        }
+
+        .cart_image_2 {
+            background-image: url(img3.jpg);
+        }
+
+        .cart_image_3 {
+            background-image: url(img4.jpg);
+        }
+
+        .cart:hover {
+            transform: translateY(-15px);
+        }
+
+        .button {
+            background-color: #8b4513;
+            border: none;
+            color: #fff;
+            padding: 32px 300px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 20px 5px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition-duration: 0.4s;
+        }
+
+        .button:hover {
+            background-color: #a0522d;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 200px;
+            border-radius: 100px;
+        }
+
+        /* Styles du deuxième fichier */
+        body {
+            -webkit-animation: colorchange 20s infinite;
+            animation: colorchange 20s infinite;
+            font-family: Arial, sans-serif; /* Added default font family */
+        }
+
+        @-webkit-keyframes colorchange {
+            0% {
+                background: #8ebf42;
+            }
+            25% {
+                background: #e6ebef;
+            }
+            50% {
+                background: #1c87c9;
+            }
+            75% {
+                background: #095484;
+            }
+            100% {
+                background: #d0e2bc;
+            }
+        }
+
+        @keyframes colorchange {
+            0% {
+                background: #8ebf42;
+            }
+            25% {
+                background: #e6ebef;
+            }
+            50% {
+                background: #1c87c9;
+            }
+            75% {
+                background: #095484;
+            }
+            100% {
+                background: #d0e2bc;
+            }
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        button {
+            background-color: #483d8b; /* Couleur de fond */
+            border: none;
+            color: white; /* Couleur du texte */
+            padding: 15px 32px; /* Espacement autour du texte */
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 10px 5px;
+            cursor: pointer;
+            border-radius: 8px; /* Coins arrondis */
+            transition-duration: 0.4s; /* Animation de transition au survol */
+        }
+
+        button:hover {
+            background-color: #45a049; /* Couleur de fond au survol */
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="section_1"></div>
+
+        <div class="section_3">
+            <div class="section_3_partion_1">
+                <div class="partition_1_head">
+                    <br><br><br><br>
+                    <nav>
+                        <ul>
+                            <li><a href="http://localhost/contact/affichage.html" target="_blank">Page d'accueil</a></li>
+                        </ul>
+                    </nav>
+                </div>
+				<!-- Dans votre balise <body>, où vous souhaitez placer le titre -->
+				<br><br><br><br>
+				<h2 class="grand_titre">Espace admin</h2>
+
+                <div class="welcome_message"> Bienvenue </div>
+				
+            </div>
+        </div>
+		<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+        <div class="section_4">
+            <div class="section_3_partion_1">
+			<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+                <div class="welcome_message">Selectionner une action :</div>
+				<a href="http://localhost/contact/enregistrement_admin.html" target="_blank"><button>Enregistrer un nouvel admin</button></a><br>
+                <a href="http://localhost/contact/contact_enreg.html" target="_blank"><button>Enregistrer un nouvel employé</button></a><br>
+				<a href="http://localhost/contact/contact_modif.html" target="_blank"><button>Modifier des informations</button></a><br>
+				<a href="http://localhost/contact/contact_supp.html" target="_blank"><button>Supprimer un employé</button></a><br>
+                <a href="http://localhost/contact/display_contacts.html" target="_blank"><button>Affichage des employés</button></a><br>
+                <p class="text-center"><a href="affichage.html"><button>Accueil</button></a></p><br>
+            </div>
+        </div>
+
+        <div class="section_2"></div>
+    </header>
+
+    <!-- JavaScript section -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Votre code JavaScript ici
+        });
+    </script>
+</body>
+</html>

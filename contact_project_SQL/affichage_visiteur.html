@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil Visiteur</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+		   body {
+        -webkit-animation: colorchange 20s infinite;
+        animation: colorchange 20s infinite;
+        font-family: Arial, sans-serif; /* Added default font family */
+    }
+
+    @-webkit-keyframes colorchange {
+        0% {
+            background: #8ebf42;
+        }
+        25% {
+            background: #e6ebef;
+        }
+        50% {
+            background: #1c87c9;
+        }
+        75% {
+            background: #095484;
+        }
+        100% {
+            background: #d0e2bc;
+        }
+    }
+
+    @keyframes colorchange {
+        0% {
+            background: #8ebf42;
+        }
+        25% {
+            background: #e6ebef;
+        }
+        50% {
+            background: #1c87c9;
+        }
+        75% {
+            background: #095484;
+        }
+        100% {
+            background: #d0e2bc;
+        }
+    }
+		
+		.grand_titre {
+		font-size: 9rem; /* Choisissez la taille de la police que vous souhaitez */
+		/* Vous pouvez également ajouter d'autres styles ici selon vos préférences */
+		}
+		.grand_titre:hover {
+            color: #116A2A;
+            -webkit-text-stroke: 0;
+        }
+		
+        header {
+            position: relative;
+            height: 100vh;
+            width: 100%;
+            background-color: #f5f5f5;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 3fr 1fr;
+        }
+
+        .section_1,.section_2, .section_4 {
+            position: relative;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .section_1 {
+            background-image: url(img2.jpg);
+			max-height: 500px;
+        }
+
+        .section_2 {
+            background-image: url(img3.jpg);
+			max-height: 500px;
+        }
+
+        .section_4 {
+            background-image: url(img1.jpg);
+			max-height: 500px;
+        }
+
+        .section_3 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            height: 100%;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr;
+            grid-template-rows: 1fr 1fr;
+        }
+
+        .section_3_partion_1 {
+            position: relative;
+            padding: 20px;
+        }
+
+        .partition_1_head {
+            position: relative;
+            height: auto;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            height: 60px;
+            width: 150px;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-image: url(logo.png);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom: 2px solid #8b4513;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            list-style: none;
+        }
+
+        nav ul li a {
+            font-size: 1.2rem;
+            font-weight: bolder;
+            text-decoration: none;
+            font-family: sans-serif;
+            color: #333;
+            transition: all .3s ease;
+        }
+
+        nav ul li a:hover {
+            color: #8b4513;
+        }
+
+        .welcome_message {
+            font-size: 4rem;
+            color: #556b2f;
+            font-family: sans-serif;
+            margin-top: 20px;
+            margin-bottom: 20px;
+			
+        }
+		.welcome_message:hover {
+            color: #20482B;
+            -webkit-text-stroke: 0;
+        }
+		
+        .engagement_paragraph {
+            font-size: 16px;
+            color: #333;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .carts_container {
+            height: 80%;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+        }
+
+        .cart {
+            border: 1px solid #8b4513;
+            display: grid;
+            grid-template-rows: 3fr 1fr;
+            padding: 5px;
+            background-color: #fff;
+            border-radius: 10px;
+            transition: all .5s ease;
+			
+        }
+
+        .cart_image {
+            border-radius: 10px;
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+			 
+        }
+
+        .cart_image_1 {
+            background-image: url(img2.jpg);
+        }
+
+        .cart_image_2 {
+            background-image: url(img3.jpg);
+        }
+
+        .cart_image_3 {
+            background-image: url(img4.jpg);
+        }
+
+        .cart:hover {
+            transform: translateY(-15px);
+        }
+
+        .button {
+            background-color: #8b4513;
+            border: none;
+            color: #fff;
+            padding: 32px 300px;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            margin: 20px 5px;
+            cursor: pointer;
+            border-radius: 8px;
+            transition-duration: 0.4s;
+        }
+
+        .button:hover {
+            background-color: #a0522d;
+        }
+
+        img {
+            display: block;
+            margin: 0 auto 200px;
+            border-radius: 100px;
+        }
+		
+		
+		
+.footer {
+    background-color: rgba(245, 245, 245, 0.8); /* Réduction de l'opacité */
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    box-shadow: 0px -2px 4px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.contact-info,
+.social-media,
+.newsletter {
+    flex: 1;
+    text-align: center;
+}
+
+.contact-info h3,
+.social-media h3,
+.newsletter h3 {
+    font-size: 1em; /* Taille de police légèrement réduite */
+    color: #999; /* Teinte de gris plus claire */
+    margin-bottom: 5px; /* Réduction de la marge inférieure */
+}
+
+.contact-info p,
+.social-media ul,
+.newsletter p {
+    color: #aaa; /* Teinte de gris encore plus claire */
+    margin-bottom: 3px; /* Réduction supplémentaire de la marge inférieure */
+}
+
+.social-media ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.social-media ul li {
+    margin-bottom: 2px; /* Réduction supplémentaire de la marge inférieure */
+}
+
+.social-media ul li a {
+    text-decoration: none;
+    color: #007bff;
+}
+
+.newsletter form {
+    display: flex;
+    align-items: center;
+}
+
+.newsletter input[type="email"] {
+    flex: 1;
+    padding: 6px; /* Réduction de la taille du padding */
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.newsletter button {
+    background-color: #007bff;
+    color: #fff;
+    border: none;
+    padding: 6px 12px; /* Réduction de la taille du padding */
+    border-radius: 4px;
+    margin-left: 5px; /* Réduction de la marge gauche */
+    cursor: pointer;
+}
+
+.newsletter button:hover {
+    background-color: #0056b3;
+}
+
+
+
+/* Styles CSS pour le carrousel */
+        .carousel {
+            width: 80%; /* Largeur du carrousel */
+            margin: 0 auto; /* Centrage horizontal */
+            overflow: hidden;
+            position: relative;
+            border-radius: 20px;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-image {
+            width: 500px; /* Largeur des images */
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            margin: 0 20px; /* Espacement entre les images */
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+        }
+
+        .carousel-image:hover {
+            transform: scale(1.05);
+        }
+
+        /* Mettre en avant l'image centrale */
+        .carousel-images .center-image {
+            transform: scale(1.1); /* Zoom */
+            opacity: 1 !important; /* Mettre en avant */
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- En-tête -->
+    <header>
+        <div class="section_1"></div>
+
+        <div class="section_3">
+            <div class="section_3_partion_1">
+                <div class="partition_1_head">
+                    <div class="logo_container">
+                        <div class="logo"></div>
+                    </div>
+                    <nav>
+                        <ul>
+                            <li><a href="http://localhost/contact/affichage.html" target="_blank">Page d'accueil</a></li>
+                        </ul>
+                    </nav>
+                </div>
+				    <br><br><br><br><br><br>
+				<!-- Dans votre balise <body>, où vous souhaitez placer le titre -->
+				<h2 class="grand_titre">ExploreFootwear</h2>
+
+              
+                <div>
+                    <br><br><br><br><br><br>
+				    <br><br><br><br><br><br>
+                    <div class="section_3_partion_1">
+                        <h1 class="welcome_message">Notre entreprise </h1>
+                        <p class="engagement_paragraph">
+                            <strong>Notre entreprise :</strong><br>
+							
+							<h2 id="section">A propos de nous.</h2>
+							
+                            <span style="font-weight: bold; color: #8b4513;">Qui sommes nous ?:</span> Notre entreprise est spécialisée dans la vente de chaussures de randonnée de haute qualité. Nous nous engageons à fournir à nos clients les meilleurs produits pour leurs aventures en plein air.<br>
+                            <span style="font-weight: bold; color: #8b4513;">Confort Inégalé :</span> Nos chaussures sont ergonomiquement conçues pour s'adapter à la forme de votre pied, offrant un confort supérieur même lors des randonnées les plus exigeantes.<br>
+							<br><br><br><img src="image1.jpg" alt="Image 1">
+                            <span style="font-weight: bold; color: #8b4513;">Durabilité et Fiabilité :</span> Nous nous engageons à fournir des chaussures qui durent. Avec une construction robuste et des détails de qualité, nos produits sont conçus pour résister à l'épreuve du temps.<br>
+                            <span style="font-weight: bold; color: #8b4513;">Performance Maximale :</span> Que vous marchiez sur des sentiers rocailleux, traversiez des rivières ou grimpiez des montagnes, nos chaussures sont conçues pour offrir une adhérence optimale, une stabilité et une protection contre les éléments.<br>
+                        </p>
+						
+                    </div>
+                </div>
+            </div>
+			
+			
+            <div class="section_4">
+                <div>
+                    <br><br><br><br><br><br>
+                    <div class="section_3_partion_1">
+					
+				    <br><br><br><br><br><br>
+				    <br><br><br><br><br><br>
+					<br><br><br><br><br><br><br><br>
+					
+					
+                        <h1 class="welcome_message">Nos produits </h1>
+						
+                        <p class="engagement_paragraph">
+						
+						<h2 id="section2"></h2>
+						
+                            <!-- Carrousel d'images -->
+											<div class="carousel">
+												<div class="carousel-images">
+													<!-- Insérez vos images ici -->
+													<img class="carousel-image" src="imager.jpg" alt="Chaussure 1">
+													<img class="carousel-image" src="imager1.jpg" alt="Chaussure 2">
+													<img class="carousel-image" src="imager2.jpg" alt="Chaussure 3">
+													<img class="carousel-image" src="imager3.jpg" alt="Chaussure 4">
+													<img class="carousel-image" src="imager4.jpg" alt="Chaussure 5">
+													<!-- Ajoutez plus d'images au besoin -->
+												</div>
+											</div>
+
+											<script>
+												const carouselImages = document.querySelector('.carousel-images');
+												const images = Array.from(carouselImages.children);
+												let currentIndex = 0;
+
+												setInterval(() => {
+													currentIndex = (currentIndex + 1) % images.length;
+													images.forEach((image, index) => {
+														if (index === currentIndex) {
+															image.classList.add('center-image');
+														} else {
+															image.classList.remove('center-image');
+														}
+													});
+													const offset = -currentIndex * images[0].offsetWidth;
+													carouselImages.style.transform = `translateX(${offset}px)`;
+												}, 3000);
+											</script>
+                        </p>
+						
+                    </div>
+                
+            </div>
+			
+				    <br><br><br><br><br><br>
+            <div class="section_2">
+                 <div>
+                    <br><br><br><br><br><br>
+                    <div class="section_3_partion_1">
+					
+				    <br><br><br><br><br><br>
+				    <br><br><br><br><br><br>
+					<br><br><br><br><br><br><br><br>
+                        <h1 class="welcome_message">Notre entreprise </h1>
+                        <p class="engagement_paragraph">
+                            <strong>Notre entreprise :</strong><br>
+                            <span style="font-weight: bold; color: #8b4513;">Qui sommes nous ?:</span> Notre entreprise est spécialisée dans la vente de chaussures de randonnée de haute qualité. Nous nous engageons à fournir à nos clients les meilleurs produits pour leurs aventures en plein air.<br>
+                            <span style="font-weight: bold; color: #8b4513;">Confort Inégalé :</span> Nos chaussures sont ergonomiquement conçues pour s'adapter à la forme de votre pied, offrant un confort supérieur même lors des randonnées les plus exigeantes.<br>
+                            <br><br><img src="image7.jpg" alt="Image 1">
+							<span style="font-weight: bold; color: #8b4513;">Durabilité et Fiabilité :</span> Nous nous engageons à fournir des chaussures qui durent. Avec une construction robuste et des détails de qualité, nos produits sont conçus pour résister à l'épreuve du temps.<br>
+                            <span style="font-weight: bold; color: #8b4513;">Performance Maximale :</span> Que vous marchiez sur des sentiers rocailleux, traversiez des rivières ou grimpiez des montagnes, nos chaussures sont conçues pour offrir une adhérence optimale, une stabilité et une protection contre les éléments.<br>
+                        </p>
+						 
+                    </div>
+                <div class="section_3_partion_2">
+                    <div class="carts_container">
+                        <div class="cart cart_1">
+                            <div class="cart_image cart_image_1"></div>
+                            <a href="http://localhost/contact/affichage.html" class="button">Page d'accueil</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+		
+
+    </header>
+
+    <!-- JavaScript section -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Votre code JavaScript ici
+        });
+    </script>
+	
+	
+	
+		<footer class="footer">
+			<div class="contact-info">
+			
+			
+			
+				<p>Adresse : Chemin de la Bouaye, Cocoyer 97190 Le Gosier, Guadeloupe</p>
+				<p>Téléphone : +590 690 567 890</p>
+				<p>Email : explorefootwear@wanadoo.fr</p>
+			</div>
+			<div class="social-media">
+				<h3>Réseaux sociaux</h3>
+				<ul>
+					<li><a href="https://www.facebook.com/maxime.robin.5872">Facebook</a></li>
+					<li><a href="https://twitter.com/maximrobin">Twitter</a></li>
+					<li><a href="https://www.instagram.com/sylou_fns/">Instagram</a></li>
+				</ul>
+			</div>
+			<div class="newsletter">
+				<h3>Newsletter</h3>
+				<p>Abonnez-vous à notre newsletter pour recevoir les dernières mises à jour.</p>
+				<form action="#" method="post">
+					<input type="email" name="email" placeholder="Entrez votre email" required>
+					<button type="submit">S'abonner</button>
+				</form>
+			</div>
+		</footer>
+
+	
+	</body>
+
+
+</html>
